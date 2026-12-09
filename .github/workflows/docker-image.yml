@@ -51,7 +51,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - id: build-image
         name: "Build Docker image and save to local registry"
-        uses: docker/build-push-action@v3
+        uses: docker/build-push-action@v7
         with:
           context: "${{github.workspace}}${{ matrix.docker_file.path }}"
           file: "${{github.workspace}}${{ matrix.docker_file.path }}/${{ matrix.docker_file.file }}"
@@ -69,7 +69,7 @@ jobs:
           echo "::set-output name=os_info::$OS_INFO"
       - id: build-and-push-image
         name: "Push Docker image to the public registry"
-        uses: docker/build-push-action@v3
+        uses: docker/build-push-action@v7
         with:
           context: "${{github.workspace}}${{ matrix.docker_file.path }}"
           file: "${{github.workspace}}${{ matrix.docker_file.path }}/${{ matrix.docker_file.file }}"
